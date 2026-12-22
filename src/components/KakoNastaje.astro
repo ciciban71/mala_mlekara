@@ -123,10 +123,11 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .noc { view-timeline: --noc block; }
+      /* Преко променљиве, јер минификатор име временске линије иначе упише у animation и прегледачи то одбију. */
+      .noc { --tok: --noc; view-timeline: --noc block; }
       .sloj {
         animation: hvatanje linear both;
-        animation-timeline: --noc;
+        animation-timeline: var(--tok);
         animation-range: entry 70% exit 45%;
       }
     }
