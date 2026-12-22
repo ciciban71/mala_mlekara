@@ -1,5 +1,5 @@
 // Проверава изграђен сајт пре објављивања: везе, слике и тежину прве посете.
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const GRANICA_KB = 1000;
@@ -25,6 +25,10 @@ for (const l of new Set([...linkovi, ...srcset])) {
 for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
   if (!/\salt(=|\s|>)/.test(img)) greske.push(`Слика без описа: ${img.slice(0, 90)}`);
 }
+
+// Прегледачи одбију animation са именом временске линије, па анимација при скроловању тихо стане.
+const stilovi = readdirSync(join(dist, '_assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dist, '_assets', f), 'utf8'));
+for (const [a] of [html, ...stilovi].join('\n').matchAll(/[{;]animation:[^;}]*\s--[^;}]*/g)) greske.push(`Неисправна анимација: ${a.slice(1)}`);
 
 // Највећа величина сваке слике, плус фонтови, стилови и скрипте. Видео се учитава тек на притисак.
 const kb = (put) => {
