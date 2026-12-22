@@ -39,7 +39,7 @@ The base path is `/mala_mlekara`. Never type it by hand: use `import.meta.env.BA
 - Milk white `mleko`, kajmak yellow `kajmak`, logo brown `braon`, clay `glina`. Blue `plava` is only for actions.
 - Headings use Vollkorn, body text uses Commissioner. Both have Serbian Cyrillic letterforms; Playfair Display and Inter do not have the italic ones.
 - No rounded shadow cards, gradients as decoration, stock icons or empty image boxes. A product without a photo is shown as text.
-- Videos load only when someone plays them.
+- The van video in `Uvod.astro` plays by itself, muted, with a pause button; the owners asked for it. All other videos load only when someone plays them.
 
 ## Content Guidelines
 
