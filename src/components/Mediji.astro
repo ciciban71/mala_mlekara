@@ -1,0 +1,17 @@
+---
+import { mediji } from '../data/sajt';
+---
+
+<section class="okvir py-20 lg:py-28" aria-labelledby="mediji-naslov">
+  <h2 id="mediji-naslov" class="text-4xl lg:text-5xl">Писали су о нама</h2>
+  <ul class="mt-8 border-t border-braon">
+    {mediji.map((m) => (
+      <li class="border-b border-braon">
+        <a href={m.url} rel="noopener" class="group grid gap-x-10 gap-y-1 py-6 md:grid-cols-[14rem_1fr] md:items-baseline">
+          <span class="text-base">{m.izvor}, {m.datum}</span>
+          <span class="font-serif text-2xl font-semibold leading-tight decoration-glina decoration-2 underline-offset-4 group-hover:underline lg:text-3xl">{m.naslov}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

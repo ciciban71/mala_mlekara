@@ -1,40 +1,83 @@
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
 
-/* Tailwind directives */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-mleko: #fbf7ee;
+  --color-kajmak: #f5e6b3;
+  --color-braon: #3e2a21;
+  --color-braon-2: #6a5145;
+  --color-plava: #0e5faa;
+  --color-plava-2: #0a4a87;
+  --color-glina: #a6472c;
+  --color-sumrak: #7a4a45;
+  --color-noc: #161d2f;
+}
+
+@theme inline {
+  --font-serif: var(--font-vollkorn);
+  --font-sans: var(--font-commissioner);
+}
 
 @layer base {
-  /* Smooth scroll behavior */
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-mleko);
   }
-
-  /* Serbian Cyrillic character support */
   body {
-    font-family: 'Inter', sans-serif;
-    color: theme('colors.deepBlue');
-    background-color: theme('colors.white');
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-mleko text-braon font-sans text-lg leading-relaxed antialiased;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 600;
+  h1, h2, h3 {
+    @apply font-serif font-semibold text-balance;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
   }
-
-  /* Ensure proper rendering of Serbian special characters: ć, č, š, ž, đ */
-  * {
-    text-rendering: optimizeLegibility;
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-plava);
+    outline-offset: 3px;
+  }
+  .tamno :focus-visible, .tamno:focus-visible { outline-color: var(--color-kajmak); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation: none !important; transition: none !important; }
   }
 }
 
-@layer utilities {
-  /* Custom gradient for placeholders - clean light ice blue tones */
-  .placeholder-gradient {
-    background: linear-gradient(135deg, #ffffff 0%, #e2f0fd 50%, #c5ddf5 100%);
-  }
+@utility okvir {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+@utility dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-white);
+  background: var(--color-plava);
+  cursor: pointer;
+  transition: background 0.2s;
+  &:hover { background: var(--color-plava-2); }
+}
+
+@utility veza {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  &:hover { text-decoration-color: var(--color-glina); }
+}
+
+@utility kurziv {
+  font-family: var(--font-vollkorn);
+  font-style: italic;
+  font-weight: 500;
 }

@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  fajl: string;
+  poster: ImageMetadata;
+  naslov: string;
+  trajanje: string;
+  odnos: string;
+}
+const { fajl, poster, naslov, trajanje, odnos } = Astro.props;
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/video/${fajl}`;
+---
+
+<!-- Снимак се преузима тек кад га неко пусти. Без скрипте ово је обична веза. -->
+<a href={src} data-snimak class="snimak" style={`aspect-ratio:${odnos}`}>
+  <Image src={poster} alt="" widths={[480]} sizes="(min-width: 48rem) 30rem, 100vw" class="h-full w-full object-cover" />
+  <span class="natpis">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"></path></svg>
+    <span>{naslov} <span class="font-normal">({trajanje})</span></span>
+  </span>
+</a>
+
+<style>
+  .snimak { display: block; position: relative; overflow: hidden; background: var(--color-noc); }
+  .natpis {
+    position: absolute;
+    inset: auto auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    background: var(--color-mleko);
+    color: var(--color-braon);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .natpis svg { flex: none; color: var(--color-glina); }
+  .snimak:hover .natpis { background: var(--color-kajmak); }
+  :global(video.pusten) { display: block; width: 100%; background: var(--color-noc); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-snimak]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const v = document.createElement('video');
+      v.src = a.href;
+      v.controls = true;
+      v.playsInline = true;
+      v.className = 'pusten';
+      v.style.aspectRatio = a.style.aspectRatio;
+      a.replaceWith(v);
+      v.focus();
+      void v.play().catch(() => {});
+    });
+  });
+</script>

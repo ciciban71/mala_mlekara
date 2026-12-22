@@ -4,70 +4,49 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Мала Млекара Јанић is a static website for a Serbian family dairy farm built with Astro and Tailwind CSS. All content is in **Serbian Cyrillic script (sr-Cyrl)**.
+Мала Млекара Јанић is a static website for a family dairy in Žiča, near Kraljevo, built with Astro 7 and Tailwind CSS 4. All content is in **Serbian Cyrillic script (sr-Cyrl)**.
 
-**Live site:** https://ciciban71.github.io/mala_mlekara/
+**Preview for the owners:** https://ciciban71.github.io/mala_mlekara/ (hidden from search engines; the public launch will be on its own domain)
 
 ## Commands
 
 ```bash
-# Development
-npm run dev          # Start dev server at http://localhost:4321
-
-# Build & Preview
-npm run build        # Build for production (outputs to ./dist)
-npm run preview      # Preview production build locally
+npm run dev          # Dev server at http://localhost:4321/mala_mlekara
+npm run build        # Production build into ./dist
+npm run check        # After a build: broken links, missing images, page weight
+npm run preview      # Preview the production build
 ```
+
+Node 22.23.4 or newer is required.
 
 ## Deployment
 
-The site auto-deploys to GitHub Pages via `.github/workflows/deploy.yml` on push to `main`. GitHub Pages source must be set to "GitHub Actions" in repository settings.
+A push to `main` builds, checks and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Pull requests are built and checked by `check.yml`.
 
-**Important:** The site uses base path `/mala_mlekara` - all internal links must account for this (configured in `astro.config.mjs`).
+The base path is `/mala_mlekara`. Never type it by hand: use `import.meta.env.BASE_URL` or `astro:assets`. To build for the real domain, set `SITE_URL`, `BASE_PATH=/` and `PUBLIC_LIVE=true`; the last one also removes the `noindex` tag.
 
 ## Architecture
 
-### Single-Page Structure
-The site is a single-page application with sections linked via anchor navigation:
-- `index.astro` composes all section components
-- Navigation uses smooth scroll to `#o-nama`, `#proizvodi`, `#galerija`, `#kontakt`
+- `src/pages/index.astro` composes the homepage from the section components in `src/components/`.
+- `src/data/sajt.ts` holds contact details, cow names and press links. `src/data/proizvodi.ts` holds the products. Change facts there, not in components.
+- `src/assets/` holds images and fonts, which Astro optimizes. `public/` is only for files that need a fixed address (videos, favicon, share image).
+- `src/styles/global.css` holds the color tokens and shared utilities (`okvir`, `dugme`, `veza`, `kurziv`).
+- The order form does not send anything yet. It says so on the page.
 
-### Component Organization
-```
-src/
-├── components/      # Section components (Hero, About, Products, Gallery, Contact)
-│   └── PlaceholderImage.astro  # Reusable placeholder for images/videos
-├── layouts/
-│   └── Layout.astro # Base HTML wrapper with Serbian meta tags
-├── pages/
-│   └── index.astro  # Main page composing all sections
-└── styles/
-    └── global.css   # Tailwind directives + Google Fonts (Playfair Display, Inter)
-```
+## Design System
 
-### Design System
-Custom colors defined in `tailwind.config.mjs`:
-- `primaryBlue` (#046bd2) - Primary accent
-- `deepBlue` (#0e5faa) - Text color
-- `accentGreen` (#8ac542) - Secondary accent
-- `lightIce` (#e2f0fd) - Background tint
-
-Typography: Playfair Display (headings) + Inter (body)
+- Milk white `mleko`, kajmak yellow `kajmak`, logo brown `braon`, clay `glina`. Blue `plava` is only for actions.
+- Headings use Vollkorn, body text uses Commissioner. Both have Serbian Cyrillic letterforms; Playfair Display and Inter do not have the italic ones.
+- No rounded shadow cards, gradients as decoration, stock icons or empty image boxes. A product without a photo is shown as text.
+- Videos load only when someone plays them.
 
 ## Content Guidelines
 
-- **Language:** All text must be Serbian Cyrillic script (ћ, ч, ш, ж, ђ supported)
-- **Placeholders:** Currently using `PlaceholderImage.astro` for media - replace with real images in `public/images/`
-- **Tone:** Warm, authentic family farm voice - not corporate
+- **Language:** Serbian Cyrillic, ekavian. Short, concrete, spoken sentences.
+- **Facts:** processing started in 2016 with Љупка and Момчило Јанић. The earlier 1985 story was placeholder text and is wrong. Do not invent facts, numbers or quotes.
+- **Do not claim** protected geographical origin unless the owner supplies a certificate.
+- Mark unconfirmed contact details with `potvrdjeno: false` in `sajt.ts`.
 
 ## Workflow
 
-**Always push to GitHub after a successful build.** After making changes:
-1. Run `npm run build` to verify the build succeeds
-2. Commit and push changes to GitHub
-
-## Key Files
-
-- `astro.config.mjs` - Site URL, base path, Tailwind integration
-- `tailwind.config.mjs` - Custom color palette and fonts
-- `src/layouts/Layout.astro` - HTML structure with `lang="sr-Cyrl"` and Serbian SEO meta
+After changes, run `npm run build` and `npm run check`, then commit and push to GitHub.

@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import kombi from '../assets/kombi.jpg';
+import poster from '../assets/kajmak-poster.jpg';
+import Snimak from './Snimak.astro';
+---
+
+<section id="porodica" class="border-t border-braon" aria-labelledby="porodica-naslov">
+  <div class="okvir grid gap-x-20 gap-y-12 py-20 md:grid-cols-[1fr_minmax(0,24rem)] lg:py-32">
+    <div>
+      <h2 id="porodica-naslov" class="max-w-[13ch] text-5xl lg:text-7xl">Литар млека је вредео 24 динара.</h2>
+      <div class="mt-8 max-w-[58ch] space-y-5">
+        <p>
+          То је било 2016. и није покривало ни трошкове. Љупка, економисткиња, и Момчило, аутомеханичар, решили су да млеко више не продају, него да од њега сами праве кајмак и сир.
+        </p>
+        <p>
+          Првих месец дана поклањали су све што направе: кумовима, комшијама, пријатељима. Онда је прича кренула од уста до уста.
+        </p>
+        <p>
+          Почели су са 100 литара дневно, данас прераде око 700. Део млека дају њихове краве, а остатак три добављача. Млеко се увек анализира. У млекари раде Љупка и још три раднице.
+        </p>
+      </div>
+
+      <figure class="mt-12 grid max-w-[44rem] items-end gap-6 sm:grid-cols-[15rem_1fr]">
+        <Image src={kombi} alt="Цртеж породице Јанић на трактору, на комбију газдинства" widths={[280, 560]} sizes="15rem" class="w-full" />
+        <figcaption class="max-w-[24ch] text-base">Ако видите овај комби, у њему је вероватно нечији кајмак.</figcaption>
+      </figure>
+    </div>
+
+    <div class="md:pt-4">
+      <Snimak fajl="kajmak.mp4" poster={poster} naslov="Ко прави најбољи кајмак?" trajanje="1 мин" odnos="9 / 14" />
+      <blockquote class="kurziv mt-5 text-2xl leading-snug">
+        „А најбољи кајмак у Жичи прави моја снајка Љупка.“
+      </blockquote>
+    </div>
+  </div>
+</section>

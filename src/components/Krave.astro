@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import krava from '../assets/krave/krava.jpg';
+import poster from '../assets/jutro-poster.jpg';
+import Snimak from './Snimak.astro';
+import { krave } from '../data/sajt';
+---
+
+<section class="tamno krave" aria-labelledby="krave-naslov">
+  <Image src={krava} alt="Крава изблиза" widths={[480, 720]} sizes="(min-width: 48rem) 45vw, 100vw" class="portret" />
+  <div class="sadrzaj">
+    <h2 id="krave-naslov" class="text-4xl lg:text-5xl">Све почиње код њих, 365 дана у години.</h2>
+    <ul class="imena" aria-label="Имена наших крава">
+      {krave.map((ime) => <li>{ime}</li>)}
+    </ul>
+    <p class="mb-8 max-w-[36ch]">Дан почиње у шест. Зиму проводе у штали, а остатак године напољу, на испаши.</p>
+    <div class="max-w-[26rem]">
+      <Snimak fajl="jutro.mp4" poster={poster} naslov="Јутро на газдинству" trajanje="1 мин" odnos="1" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .krave { background: #120f0d; color: var(--color-mleko); display: grid; }
+  .portret { width: 100%; height: 100%; max-height: 36rem; object-fit: cover; object-position: 50% 30%; }
+  .sadrzaj { padding: clamp(2.5rem, 7vw, 7rem) clamp(1.25rem, 4.5vw, 4rem); }
+  .imena {
+    margin-block: 2rem;
+    font-family: var(--font-vollkorn);
+    font-weight: 600;
+    font-size: clamp(3rem, 6.2vw, 6.2rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--color-kajmak);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.35em;
+  }
+  .imena li:not(:last-child)::after { content: ','; }
+  .imena li:last-child::after { content: '.'; }
+  @media (min-width: 48rem) {
+    .krave { grid-template-columns: 45vw 1fr; }
+    .portret { max-height: none; position: sticky; top: 0; height: 100vh; }
+  }
+</style>

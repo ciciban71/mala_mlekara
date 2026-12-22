@@ -1,0 +1,150 @@
+---
+import { proizvodi } from '../data/proizvodi';
+import { PREGLED, kontakt, mapaUputstva, mapaUgradjena } from '../data/sajt';
+---
+
+<section id="porucivanje" class="bg-kajmak" aria-labelledby="porucivanje-naslov">
+  <div class="okvir grid gap-x-20 gap-y-14 py-20 lg:grid-cols-[7fr_5fr] lg:py-28">
+    <div>
+      <h2 id="porucivanje-naslov" class="text-5xl lg:text-7xl">Поручите</h2>
+      <p class="mt-5 max-w-[46ch]">
+        Кажите нам шта желите и оставите број. Јавићемо вам се да потврдимо количину, дан и цену.
+      </p>
+
+      <form id="porudzbenica" class="mt-9 max-w-[38rem] space-y-7">
+        <fieldset>
+          <legend class="mb-3">Шта желите?</legend>
+          <div class="flex flex-wrap gap-3">
+            {proizvodi.map((p, i) => (
+              <label class="izbor">
+                <input type="checkbox" name="proizvod" value={p.id} checked={i === 0} />
+                <span>{p.naziv}</span>
+              </label>
+            ))}
+          </div>
+          <p id="greska-proizvod" class="greska" role="alert" hidden>Означите бар један производ.</p>
+        </fieldset>
+        <div>
+          <label for="kolicina">Колико, и за када? <span class="font-normal">(није обавезно)</span></label>
+          <input id="kolicina" name="kolicina" type="text" placeholder="нпр. пола киле, за суботу" />
+        </div>
+        <div class="grid gap-7 sm:grid-cols-2">
+          <div>
+            <label for="ime">Ваше име</label>
+            <input id="ime" name="ime" type="text" autocomplete="name" required />
+          </div>
+          <div>
+            <label for="telefon">Број телефона</label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" required minlength="6" />
+          </div>
+        </div>
+        <button type="submit" class="dugme w-full sm:w-auto">Пошаљите поруџбину</button>
+        <p id="odgovor" role="status" class="font-semibold"></p>
+      </form>
+    </div>
+
+    <div class="lg:pt-6">
+      <dl class="border-t border-braon">
+        <div>
+          <dt>Телефон</dt>
+          <dd class="font-serif text-3xl font-semibold lining-nums">
+            {kontakt.telefon.tel ? <a href={`tel:${kontakt.telefon.tel}`}>{kontakt.telefon.prikaz}</a> : kontakt.telefon.prikaz}
+          </dd>
+          {PREGLED && !kontakt.telefon.potvrdjeno && <dd class="ceka">Чека потврду власника</dd>}
+        </div>
+        <div>
+          <dt>Адреса</dt>
+          <dd>{kontakt.adresa.ulica}, {kontakt.adresa.mesto}</dd>
+          <dd><a class="veza inline-block py-2" href={mapaUputstva} rel="noopener">Упутства за пут</a></dd>
+        </div>
+        <div>
+          <dt>Радно време</dt>
+          <dd>{kontakt.radnoVreme.prikaz}</dd>
+          {PREGLED && !kontakt.radnoVreme.potvrdjeno && <dd class="ceka">Чека потврду власника</dd>}
+        </div>
+      </dl>
+      <div id="mapa" class="mt-7">
+        <button type="button" class="mapa" data-mapa={mapaUgradjena}>
+          <strong class="font-serif text-2xl font-semibold">Прикажите мапу</strong>
+          <span class="text-base">Учитава се са Google-а тек кад притиснете.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  label, legend { font-weight: 600; }
+  input:not([type='checkbox']) {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid var(--color-braon);
+    border-radius: 4px;
+    background: var(--color-white);
+  }
+  input::placeholder { color: var(--color-braon-2); opacity: 1; }
+  .izbor {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--color-braon);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 400;
+  }
+  .izbor input { width: 1.15rem; height: 1.15rem; accent-color: var(--color-plava); }
+  .izbor:has(:checked) { background: var(--color-white); font-weight: 600; }
+  .greska { margin-top: 0.6rem; font-weight: 600; color: #8c2f16; }
+  dl > div { padding-block: 1.15rem; border-bottom: 1px solid var(--color-braon); }
+  dt { font-weight: 600; font-size: 1rem; }
+  .ceka { font-size: 1rem; color: #8c2f16; }
+  .mapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    min-height: 13rem;
+    padding: 1.5rem;
+    border: 1.5px solid var(--color-braon);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .mapa:hover { background: var(--color-mleko); }
+  :global(#mapa iframe) { display: block; width: 100%; height: 22rem; border: 0; }
+</style>
+
+<script>
+  const forma = document.getElementById('porudzbenica') as HTMLFormElement | null;
+  const odgovor = document.getElementById('odgovor');
+  const greska = document.getElementById('greska-proizvod');
+  forma?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!odgovor || !greska) return;
+    const izabrano = new FormData(forma).getAll('proizvod');
+    greska.hidden = izabrano.length > 0;
+    if (!izabrano.length) {
+      odgovor.textContent = '';
+      forma.querySelector<HTMLInputElement>('[name="proizvod"]')?.focus();
+      return;
+    }
+    // Слање се повезује пред објављивање, кад се потврди начин поручивања.
+    odgovor.textContent = 'Ово је преглед сајта, па порука није послата. Поручивање ће радити кад сајт буде објављен.';
+  });
+
+  document.querySelector<HTMLButtonElement>('[data-mapa]')?.addEventListener('click', (e) => {
+    const dugme = e.currentTarget as HTMLButtonElement;
+    const okvir = document.createElement('iframe');
+    okvir.src = dugme.dataset.mapa!;
+    okvir.title = 'Мапа: Мала млекара Јанић, Жича';
+    okvir.allowFullscreen = true;
+    dugme.replaceWith(okvir);
+    okvir.focus();
+  });
+</script>

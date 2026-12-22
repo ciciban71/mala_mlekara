@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import kajmak from '../assets/proizvodi/mladi_kajmak.webp';
+
+const cinjenice = [
+  ['Породична млекара', 'у дворишту газдинства, од 2016.'],
+  ['Два састојка', 'млеко и со'],
+  ['Жича код Краљева', 'крај познат по кајмаку'],
+  ['По поруџбини', 'јавите се који дан раније']
+];
+---
+
+<section id="uvod">
+  <div class="grid items-center gap-x-14 gap-y-8 md:grid-cols-[1fr_39vw]">
+    <div class="tekst py-2 md:py-10">
+      <h1>Кајмак из&nbsp;Жиче. <span class="block">Млеко и&nbsp;со.</span></h1>
+      <p class="mt-6 max-w-[30ch] text-xl lg:mt-8 lg:text-[1.4rem]">
+        Увече разлијемо млеко. Ујутру скинемо кајмак. Тако се у овом крају одувек радило.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a href="#porucivanje" class="dugme">Поручите кајмак</a>
+        <a href="#kako-nastaje" class="veza py-3">Погледајте како настаје</a>
+      </div>
+    </div>
+    <Image
+      src={kajmak}
+      alt="Листови младог кајмака у глиненој чинији, на трави"
+      widths={[400, 600]}
+      sizes="(min-width: 48rem) 39vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="slika w-full object-cover"
+    />
+  </div>
+
+  <div class="okvir mt-10 lg:mt-14">
+    <ul class="grid grid-cols-2 border-y border-braon lg:grid-cols-4">
+      {cinjenice.map(([a, b]) => (
+        <li class="py-5 pr-5">
+          <strong class="block font-serif text-xl font-semibold leading-tight lg:text-2xl">{a}</strong>
+          <span class="text-base">{b}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tekst {
+    padding-left: max(clamp(1.25rem, 4.5vw, 4rem), calc((100vw - 84rem) / 2 + 4rem));
+    padding-right: 1.25rem;
+  }
+  h1 { font-size: clamp(3.1rem, 6.3vw, 7rem); line-height: 1; }
+  .slika { height: clamp(20rem, 105vw, 26rem); object-position: 50% 55%; }
+  @media (min-width: 48rem) {
+    .tekst { padding-right: 0; }
+    .slika { height: clamp(30rem, 74vh, 48rem); }
+  }
+</style>
