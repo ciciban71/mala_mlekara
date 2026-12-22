@@ -1,6 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-import kajmak from '../assets/proizvodi/mladi_kajmak.webp';
+import { getImage } from 'astro:assets';
+import poster from '../assets/gazdinstvo-poster.jpg';
+
+const pocetna = await getImage({ src: poster, width: 1080, quality: 60 });
+const video = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/video/gazdinstvo.mp4`;
 
 const cinjenice = [
   ['Породична млекара', 'у дворишту газдинства, од 2016.'],
@@ -10,26 +13,25 @@ const cinjenice = [
 ---
 
 <section id="uvod">
-  <div class="grid items-center gap-x-14 gap-y-8 md:grid-cols-[1fr_39vw]">
-    <div class="tekst py-2 md:py-10">
+  <!-- Анимација са првобитног сајта: снимак се приближава цртежу породице на комбију, у круг. -->
+  <div class="kadar tamno">
+    <video id="uvodni-snimak" autoplay muted loop playsinline preload="auto" poster={pocetna.src} aria-hidden="true" tabindex="-1">
+      <source src={video} type="video/mp4" />
+    </video>
+    <div class="okvir tekst">
       <h1>Кајмак из&nbsp;Жиче. <span class="block">Млеко и&nbsp;со.</span></h1>
-      <p class="mt-6 max-w-[30ch] text-xl lg:mt-8 lg:text-[1.4rem]">
+      <p class="mx-auto mt-4 max-w-[34ch] text-xl md:max-w-none lg:text-[1.4rem]">
         Увече разлијемо млеко. Ујутру скинемо кајмак. Тако се у овом крају одувек радило.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
         <a href="#kako-nastaje" class="dugme">Погледајте како настаје</a>
         <a href="#proizvodi" class="veza py-3">Наши производи</a>
       </div>
     </div>
-    <Image
-      src={kajmak}
-      alt="Листови младог кајмака у глиненој чинији, на трави"
-      widths={[400, 600]}
-      sizes="(min-width: 48rem) 39vw, 100vw"
-      loading="eager"
-      fetchpriority="high"
-      class="slika w-full object-cover"
-    />
+    <a href="#kako-nastaje" class="strelica" aria-label="Скролујте доле">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+    </a>
+    <button id="uvod-pauza" type="button" class="pauza" hidden>Заустави снимак</button>
   </div>
 
   <div class="okvir mt-10 lg:mt-14">
@@ -45,14 +47,67 @@ const cinjenice = [
 </section>
 
 <style>
-  .tekst {
-    padding-left: max(clamp(1.25rem, 4.5vw, 4rem), calc((100vw - 84rem) / 2 + 4rem));
-    padding-right: 1.25rem;
+  .kadar {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    overflow: clip;
+    min-height: calc(100vh - 7rem);
+    min-height: calc(100svh - 7rem);
+    padding-block: 38svh 6.5rem;
+    text-align: center;
+    color: var(--color-white);
+    background: var(--color-braon);
   }
-  h1 { font-size: clamp(3.1rem, 6.3vw, 7rem); line-height: 1; }
-  .slika { height: clamp(20rem, 105vw, 26rem); object-position: 50% 55%; }
-  @media (min-width: 48rem) {
-    .tekst { padding-right: 0; }
-    .slika { height: clamp(30rem, 74vh, 48rem); }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  /* Горе је светлије, да се виде лица на цртежу. Доле је тамније, да се текст чита. */
+  .kadar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.12) 30%, rgb(0 0 0 / 0.72) 62%, rgb(0 0 0 / 0.8)); }
+  .tekst, .strelica, .pauza { position: relative; z-index: 1; }
+  .tekst { text-shadow: 0 2px 14px rgb(0 0 0 / 0.55); }
+  .tekst .dugme { text-shadow: none; }
+  h1 { font-size: clamp(2.8rem, 6.3vw, 7rem); line-height: 1; }
+  .strelica {
+    position: absolute;
+    bottom: 1.5rem;
+    left: calc(50% - 1.5rem);
+    padding: 0.75rem;
+    animation: poskakivanje 1s infinite;
+  }
+  .strelica svg { width: 1.5rem; height: 1.5rem; }
+  .pauza {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+  @media (min-width: 64rem) { .kadar { min-height: calc(100svh - 8rem); } }
+  @media (min-width: 48rem) { h1 span { display: inline; } h1 { font-size: clamp(3rem, 5.6vw, 6rem); } }
+  @media (max-width: 40rem) { .strelica { left: 1rem; } }
+  @keyframes poskakivanje {
+    0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+    50% { transform: none; animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
   }
 </style>
+
+<script>
+  const snimak = document.getElementById('uvodni-snimak') as HTMLVideoElement | null;
+  const pauza = document.getElementById('uvod-pauza') as HTMLButtonElement | null;
+  if (snimak && pauza) {
+    const natpis = () => { pauza.textContent = snimak.paused ? 'Пусти снимак' : 'Заустави снимак'; };
+    // Ко је на уређају искључио анимације, види мирну слику и сам бира да ли пушта снимак.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      snimak.autoplay = false;
+      snimak.pause();
+    }
+    snimak.addEventListener('play', natpis);
+    snimak.addEventListener('pause', natpis);
+    pauza.addEventListener('click', () => (snimak.paused ? snimak.play() : snimak.pause()));
+    natpis();
+    pauza.hidden = false;
+  }
+</script>
