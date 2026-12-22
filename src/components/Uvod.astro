@@ -5,8 +5,7 @@ import kajmak from '../assets/proizvodi/mladi_kajmak.webp';
 const cinjenice = [
   ['Породична млекара', 'у дворишту газдинства, од 2016.'],
   ['Два састојка', 'млеко и со'],
-  ['Жича код Краљева', 'крај познат по кајмаку'],
-  ['По поруџбини', 'јавите се који дан раније']
+  ['Жича код Краљева', 'крај познат по кајмаку']
 ];
 ---
 
@@ -18,8 +17,8 @@ const cinjenice = [
         Увече разлијемо млеко. Ујутру скинемо кајмак. Тако се у овом крају одувек радило.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-        <a href="#porucivanje" class="dugme">Поручите кајмак</a>
-        <a href="#kako-nastaje" class="veza py-3">Погледајте како настаје</a>
+        <a href="#kako-nastaje" class="dugme">Погледајте како настаје</a>
+        <a href="#proizvodi" class="veza py-3">Наши производи</a>
       </div>
     </div>
     <Image
@@ -34,7 +33,7 @@ const cinjenice = [
   </div>
 
   <div class="okvir mt-10 lg:mt-14">
-    <ul class="grid grid-cols-2 border-y border-braon lg:grid-cols-4">
+    <ul class="grid border-y border-braon max-sm:divide-y sm:grid-cols-3">
       {cinjenice.map(([a, b]) => (
         <li class="py-5 pr-5">
           <strong class="block font-serif text-xl font-semibold leading-tight lg:text-2xl">{a}</strong>

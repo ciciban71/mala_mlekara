@@ -3,11 +3,12 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { naziv, kontakt } from '../data/sajt';
 
-const veze = [
+// На телефону стају само везе означене са true.
+const veze: [string, string, boolean?][] = [
   ['#kako-nastaje', 'Како настаје'],
-  ['#proizvodi', 'Производи'],
+  ['#proizvodi', 'Производи', true],
   ['#porodica', 'Породица'],
-  ['#porucivanje', 'Где смо']
+  ['#gde-smo', 'Где смо', true]
 ];
 ---
 
@@ -15,55 +16,9 @@ const veze = [
   <a href="#pocetak" aria-label={`${naziv}, почетак`} class="shrink-0">
     <Image src={logo} alt="" width={88} densities={[1, 2]} class="h-auto w-18 lg:w-22" loading="eager" />
   </a>
-  <nav aria-label="Главна навигација" class="hidden md:block">
-    <ul class="flex gap-8 text-base font-semibold">
-      {veze.map(([href, tekst]) => <li><a class="py-3 decoration-glina decoration-2 underline-offset-8 hover:underline" href={href}>{tekst}</a></li>)}
+  <nav aria-label="Главна навигација">
+    <ul class="flex gap-6 text-base font-semibold md:gap-8">
+      {veze.map(([href, tekst, naTelefonu]) => <li class:list={[!naTelefonu && 'max-md:hidden']}><a class="inline-block py-3 decoration-glina decoration-2 underline-offset-8 hover:underline" href={href}>{tekst}</a></li>)}
     </ul>
   </nav>
-  <a href="#porucivanje" class="dugme">Поручите</a>
 </header>
-
-<!-- На телефону су поруџбина и позив увек под палцем. -->
-<div id="traka" class="traka" inert>
-  {kontakt.telefon.tel && <a class="dugme flex-1 !bg-braon" href={`tel:${kontakt.telefon.tel}`}>Позовите</a>}
-  <a class="dugme flex-1" href="#porucivanje">Поручите кајмак</a>
-</div>
-
-<style>
-  .traka {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 40;
-    display: flex;
-    gap: 0.75rem;
-    padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
-    background: var(--color-mleko);
-    border-top: 1px solid var(--color-braon);
-    transform: translateY(110%);
-    transition: transform 0.25s;
-  }
-  .traka[data-vidi] { transform: none; }
-  @media (min-width: 48rem) { .traka { display: none; } }
-</style>
-
-<script>
-  // Трака се појављује после увода, а склања кад је поруџбеница већ на екрану.
-  const traka = document.getElementById('traka');
-  const uvod = document.getElementById('uvod');
-  const forma = document.getElementById('porucivanje');
-  if (traka && uvod && forma) {
-    const vidi = { uvod: true, forma: false };
-    const oko = new IntersectionObserver((unosi) => {
-      for (const u of unosi) {
-        // Испод поруџбенице је само подножје, па трака ни тамо није потребна.
-        if (u.target === uvod) vidi.uvod = u.isIntersecting;
-        else vidi.forma = u.isIntersecting || u.boundingClientRect.top < 0;
-      }
-      const pokazi = !vidi.uvod && !vidi.forma;
-      traka.toggleAttribute('data-vidi', pokazi);
-      traka.inert = !pokazi;
-    });
-    oko.observe(uvod);
-    oko.observe(forma);
-  }
-</script>

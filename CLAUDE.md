@@ -31,7 +31,7 @@ The base path is `/mala_mlekara`. Never type it by hand: use `import.meta.env.BA
 - `src/data/sajt.ts` holds contact details, cow names and press links. `src/data/proizvodi.ts` holds the products. Change facts there, not in components.
 - `src/assets/` holds images and fonts, which Astro optimizes. `public/` is only for files that need a fixed address (videos, favicon, share image).
 - `src/styles/global.css` holds the color tokens and shared utilities (`okvir`, `dugme`, `veza`, `kurziv`).
-- The order form does not send anything yet. It says so on the page.
+- There is no ordering on the site: the owners do not sell online. Do not add order buttons or forms.
 
 ## Design System
 
