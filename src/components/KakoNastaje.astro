@@ -3,9 +3,17 @@ import { Image } from 'astro:assets';
 import kuvanje from '../assets/proces/kuvanje.jpg';
 import kante from '../assets/proces/kante.jpg';
 import kajmak from '../assets/proces/kajmak.jpg';
+import Predeo from './Predeo.astro';
 import sir from '../assets/proizvodi/mladi_sir.webp';
 
 const sizes = '(min-width: 48rem) 42vw, 100vw';
+
+// Звезде су увек на истом месту, да се слика не мења од градње до градње.
+const zvezde = Array.from({ length: 46 }, (_, i) => ({
+  x: (i * 61.8 + 7) % 100,
+  y: (i * 38.2 + (i % 5) * 9) % 100,
+  r: 1.5 + (i % 3) * 0.7
+}));
 ---
 
 <section id="kako-nastaje" class="pt-20 lg:pt-32" aria-labelledby="kako-naslov">
@@ -13,55 +21,102 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
     <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl">Од млека до кајмака, за једну ноћ</h2>
   </div>
 
-  <article class="korak dan">
-    <div class="okvir mreza">
-      <Image src={kuvanje} alt="Млеко се кува у великом казану, пара се диже" widths={[325]} sizes={sizes} class="foto" />
-      <div class="opis">
-        <p class="vreme">Дан</p>
-        <h3>Прво кувамо млеко</h3>
-        <p>Свако млеко прво проверимо. Онда га кувамо на 95 степени.</p>
+  <!--
+    Сцена стоји на месту док посетилац скролује: дан, вече, ноћ и јутро смењују се у истој слици.
+    Без подршке за animation-timeline, на ниском екрану или уз искључене анимације
+    цртеж се не приказује, а кораци иду један испод другог.
+  -->
+  <div class="scena">
+    <div class="bina">
+      <div class="nebo" aria-hidden="true">
+        <span class="n-sumrak"></span>
+        <span class="n-noc">
+          {zvezde.map((z) => <i style={`left:${z.x.toFixed(1)}%;top:${z.y.toFixed(1)}%;width:${z.r}px;height:${z.r}px`} />)}
+        </span>
+        <span class="n-jutro"></span>
+        <svg class="sunce" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="#f0c95c"></circle>
+          <path d="M20 40h44M14 50h62M16 60h52M24 70h38M34 80h26" fill="none" stroke="#b9772f" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        <svg class="mesec-luk" viewBox="0 0 100 100">
+          <path d="M66 12a40 40 0 1 0 22 56A34 34 0 0 1 66 12Z" fill="#f5e6b3"></path>
+          <path d="M22 42l14-7M19 50l20-9M19 58l24-11M22 66l25-11M27 73l26-11M34 80l25-10M43 85l24-8M27 34l8-4" fill="none" stroke="#a08a4c" stroke-width="1.2" stroke-linecap="round"></path>
+        </svg>
       </div>
-    </div>
-  </article>
-
-  <article class="korak vece tamno">
-    <div class="okvir mreza obrnuto">
-      <Image src={kante} alt="Посуде са разливеним млеком на полицама коморе" widths={[440]} sizes={sizes} class="foto" />
-      <div class="opis">
-        <p class="vreme">Вече</p>
-        <h3>Разлијемо га у посуде</h3>
-        <p>Вруће млеко иде у комору за кајмачење. Пар сати стоји на топлом, а онда почиње да се хлади.</p>
+      <div class="crtez" aria-hidden="true"><Predeo /></div>
+      <div class="sto" aria-hidden="true"></div>
+      <div class="posuda" aria-hidden="true">
+        <div class="unutra">
+          <span class="mleko"></span>
+          <span class="tama"></span>
+          <svg class="skorup" viewBox="0 0 1000 100" preserveAspectRatio="none">
+            <path d="M0 26c30-14 52-16 84-4s50 14 86-2 60-16 98 0 56 14 92-2 62-14 96 2 54 14 92-2 60-16 96 0 58 16 94 0 58-14 92 0 56 14 90-2 52-14 80 2V100H0Z" fill="#f5e6b3"></path>
+            <path d="M0 48c60-14 110 10 170-2s120 12 190 0 120 10 190-2 130 12 200 0 120 10 250-2M0 72c80-10 150 8 230-2s160 10 250 0 170 8 260-2 130 8 260 0" fill="none" stroke="#d9bd6c" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </div>
+        <span class="mlaz"></span>
+        <svg class="kofa" viewBox="0 0 120 100">
+          <path d="M14 14h84l-12 74H26Z" fill="#a89a8c"></path>
+          <path d="M10 8h92v10H10z" fill="#c9bdb0"></path>
+          <path d="M30 34l5 44M46 34l2 44M78 34l-4 44" fill="none" stroke="#6a5145" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <svg class="rolna" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="#f5e6b3"></circle>
+          <path d="M50 50c4-8 14-2 12 8s-18 14-26 2 2-32 20-32 32 16 28 36-24 30-42 26S12 66 14 46" fill="none" stroke="#c9a94f" stroke-width="4" stroke-linecap="round"></path>
+        </svg>
       </div>
-    </div>
-  </article>
 
-  <!-- Ноћ: слој кајмака на дну расте док посетилац прелази овај део. -->
-  <article class="korak noc tamno">
-    <svg class="mesec" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-      <path d="M66 12a40 40 0 1 0 22 56A34 34 0 0 1 66 12Z"></path>
-      <path d="M22 42l14-7M19 50l20-9M19 58l24-11M22 66l25-11M27 73l26-11M34 80l25-10M43 85l24-8M27 34l8-4" stroke-width="1"></path>
-    </svg>
-    <div class="okvir nocni">
-      <p class="vreme">Ноћ</p>
-      <h3>Не дирамо ништа.</h3>
-      <p class="mx-auto max-w-[34ch]">Кајмак се полако хвата на површини. То не може да се пожури.</p>
-    </div>
-    <div class="sloj" aria-hidden="true">
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c70-22 130-20 210-6s120 20 200 2 150-28 240-8 130 22 220 4 140-24 230-6 150 18 340-8v50H0Z"></path></svg>
-      <span></span>
-    </div>
-  </article>
+      <article class="korak dan">
+        <div class="okvir mreza">
+          <Image src={kuvanje} alt="Млеко се кува у великом казану, пара се диже" widths={[325]} sizes={sizes} class="foto" />
+          <div class="opis">
+            <p class="vreme">Дан</p>
+            <h3>Прво кувамо млеко</h3>
+            <p>Свако млеко прво проверимо. Онда га кувамо на 95 степени.</p>
+          </div>
+        </div>
+      </article>
 
-  <article class="korak jutro">
-    <div class="okvir mreza">
-      <Image src={kajmak} alt="Кајмак савијен у дебеле листове" widths={[400, 712]} sizes={sizes} class="foto" />
-      <div class="opis">
-        <p class="vreme">Јутро</p>
-        <h3>Скинемо кајмак и посолимо</h3>
-        <p>Посебног рецепта нема, само млеко и со.</p>
-      </div>
+      <article class="korak vece tamno">
+        <div class="okvir mreza obrnuto">
+          <Image src={kante} alt="Посуде са разливеним млеком на полицама коморе" widths={[440]} sizes={sizes} class="foto" />
+          <div class="opis">
+            <p class="vreme">Вече</p>
+            <h3>Разлијемо га у посуде</h3>
+            <p>Вруће млеко иде у комору за кајмачење. Пар сати стоји на топлом, а онда почиње да се хлади.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="korak noc tamno">
+        <svg class="mesec" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M66 12a40 40 0 1 0 22 56A34 34 0 0 1 66 12Z"></path>
+          <path d="M22 42l14-7M19 50l20-9M19 58l24-11M22 66l25-11M27 73l26-11M34 80l25-10M43 85l24-8M27 34l8-4" stroke-width="1"></path>
+        </svg>
+        <div class="okvir nocni">
+          <p class="vreme">Ноћ</p>
+          <h3>Не дирамо ништа.</h3>
+          <p class="mx-auto max-w-[34ch]">Кајмак се полако хвата на површини. То не може да се пожури.</p>
+        </div>
+        <div class="sloj" aria-hidden="true">
+          <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c70-22 130-20 210-6s120 20 200 2 150-28 240-8 130 22 220 4 140-24 230-6 150 18 340-8v50H0Z"></path></svg>
+          <span></span>
+        </div>
+      </article>
+
+      <article class="korak jutro">
+        <div class="okvir mreza">
+          <Image src={kajmak} alt="Кајмак савијен у дебеле листове" widths={[400, 712]} sizes={sizes} class="foto" />
+          <div class="opis">
+            <p class="vreme">Јутро</p>
+            <h3>Скинемо кајмак и посолимо</h3>
+            <p>Посебног рецепта нема, само млеко и со.</p>
+          </div>
+        </div>
+      </article>
+
     </div>
-  </article>
+  </div>
 
   <article class="korak posle">
     <div class="okvir mreza obrnuto">
@@ -121,21 +176,154 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
   .sloj span { display: block; height: 7.5rem; background: var(--color-kajmak); }
   .jutro { background: linear-gradient(var(--color-kajmak) 88%, var(--color-mleko)); }
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .noc { view-timeline: --noc block; }
-      .sloj {
-        animation: hvatanje linear both;
-        animation-timeline: --noc;
-        animation-range: entry 70% exit 45%;
-      }
-    }
-  }
-  @keyframes hvatanje { from { transform: translateY(94%); } to { transform: none; } }
-
   @media (min-width: 48rem) {
     .mreza { grid-template-columns: 1fr 1fr; }
     .obrnuto .foto { order: 2; }
     .obrnuto .opis { justify-self: end; }
+  }
+
+  .nebo, .crtez, .sto, .posuda { display: none; }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+      /* Име иде преко променљиве, а својства без скраћенице animation: минификатор их иначе споји погрешно. */
+      .scena { --tok: --dan; view-timeline: --dan block; height: 620vh; margin-top: 2rem; }
+      /* Висина је lvh, а распоред svh, да се на телефону ништа не помери кад се сакрије адресна трака. */
+      .bina { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: clip; background: linear-gradient(var(--color-mleko), #f8e8c6 62svh); }
+      .nebo, .crtez, .sto, .posuda { display: block; }
+      .nebo, .nebo > span, .crtez { position: absolute; inset: 0; }
+
+      /* Све прати исту временску линију: 0% је почетак сцене, 100% крај. */
+      :where(.nebo > *, .posuda, .posuda *, .bina > .korak) {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: var(--tok);
+        animation-range: contain;
+      }
+
+      .n-sumrak { background: linear-gradient(var(--color-sumrak) 40svh, #a85c47 54svh, #e2a067 66svh); animation-name: n-sumrak; }
+      .n-noc { background: linear-gradient(var(--color-noc) 30svh, #2b3553 66svh); animation-name: n-noc; }
+      .n-noc i { position: absolute; border-radius: 50%; background: var(--color-kajmak); }
+      .n-jutro { background: linear-gradient(var(--color-kajmak) 40svh, #fbf1d3 66svh); animation-name: n-jutro; }
+      .sunce, .mesec-luk { position: absolute; top: 0; left: 0; width: clamp(4.5rem, 9vw, 8rem); }
+      .sunce { --x: calc(50vw - 50%); animation-name: sunce; }
+      .mesec-luk { animation-name: mesec; }
+
+      .sto { position: absolute; inset: 91svh 0 0; background: var(--color-braon); border-top: 3px solid #5b4034; animation: sto linear both; animation-timeline: var(--tok); animation-range: contain; }
+      .posuda {
+        --w: min(84vw, 60rem);
+        --h: 17svh;
+        position: absolute;
+        top: calc(91svh - var(--h));
+        left: calc(50% - var(--w) / 2);
+        width: var(--w);
+        height: var(--h);
+        transform-origin: 50% 100%;
+        animation-name: posuda;
+      }
+      .unutra {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border: 0.5rem solid var(--color-glina);
+        border-top: 0;
+        border-radius: 0 0 2.4rem 2.4rem;
+        background: #54291c;
+      }
+      .mleko { position: absolute; inset: 40% 0 0; background: #fffdf8; transform-origin: bottom; animation-name: mleko; }
+      .skorup { position: absolute; left: 0; bottom: 48%; width: 100%; height: 38%; transform-origin: bottom; animation-name: skorup; }
+      .tama { position: absolute; inset: 0; background: #34457a; animation-name: tama; }
+      .mlaz { position: absolute; left: 63%; top: -9.5svh; bottom: 0.5rem; width: 0.7rem; border-radius: 0.35rem; background: #fffdf8; transform-origin: top; animation-name: mlaz; }
+      .kofa { position: absolute; left: calc(63% + 0.2rem); top: -12.5svh; height: 9svh; width: auto; transform-origin: 10% 10%; animation-name: kofa; }
+      .rolna { position: absolute; right: 0.5rem; bottom: 52%; width: 9svh; height: 9svh; animation-name: rolna; }
+
+      .bina > .korak {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 66svh;
+        min-height: 0;
+        padding: 0;
+        display: grid;
+        align-items: center;
+        background: none;
+        overflow: visible;
+      }
+      .bina .mreza { gap: 2svh 6rem; justify-items: start; }
+      .bina .opis { order: -1; }
+      .bina .foto { width: min(30svh, 62vw); }
+      .bina .dan { animation-name: k-dan; }
+      .bina .vece { animation-name: k-vece; }
+      .bina .noc { animation-name: k-noc; padding-top: 7svh; }
+      .bina .jutro { animation-name: k-jutro; }
+      .bina .mesec, .bina .sloj { display: none; }
+
+      @media (max-width: 47.99rem) {
+        .sunce { --x: calc(82vw - 50%); }
+        .bina h3 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); margin-bottom: 0.7rem; }
+        .bina .nocni h3 { font-size: clamp(2.6rem, 13vw, 5rem); }
+        .bina .vreme { margin-bottom: 0.5rem; }
+        .bina .dan .opis, .bina .jutro .opis { padding-right: 3.5rem; }
+        @media (max-height: 44rem) { .bina .foto { width: 20svh; } .bina .opis p:last-child { font-size: 1rem; } }
+      }
+      @media (min-width: 48rem) {
+        .bina .foto { width: min(46svh, 36vw); }
+        .bina .opis { order: 0; justify-self: end; }
+        .bina .obrnuto .foto { order: 2; justify-self: end; }
+        .bina .obrnuto .opis { justify-self: start; }
+      }
+    }
+  }
+
+  @keyframes k-dan { 0%, 14% { opacity: 1; transform: none; } 19%, 100% { opacity: 0; transform: translateY(-3svh); } }
+  @keyframes k-vece { 0%, 25% { opacity: 0; transform: translateY(3svh); } 30%, 42% { opacity: 1; transform: none; } 46%, 100% { opacity: 0; transform: translateY(-3svh); } }
+  @keyframes k-noc { 0%, 51% { opacity: 0; transform: translateY(3svh); } 56%, 71% { opacity: 1; transform: none; } 75%, 100% { opacity: 0; transform: translateY(-3svh); } }
+  @keyframes k-jutro { 0%, 82% { opacity: 0; transform: translateY(3svh); } 87%, 100% { opacity: 1; transform: none; } }
+
+  @keyframes n-sumrak { 0%, 16% { opacity: 0; } 26%, 100% { opacity: 1; } }
+  @keyframes n-noc { 0%, 43% { opacity: 0; } 53%, 100% { opacity: 1; } }
+  @keyframes n-jutro { 0%, 73% { opacity: 0; } 83%, 100% { opacity: 1; } }
+  @keyframes sunce {
+    0% { transform: translate(var(--x), 8svh); }
+    14% { transform: translate(var(--x), 14svh); }
+    46%, 74% { transform: translate(var(--x), 76svh); }
+    100% { transform: translate(var(--x), 9svh); }
+  }
+  @keyframes mesec {
+    0%, 45% { transform: translate(2vw, 26svh); opacity: 0; }
+    50% { transform: translate(9vw, 13svh); opacity: 1; }
+    55% { transform: translate(26vw, 6svh); }
+    61% { transform: translate(calc(50vw - 50%), 3svh); }
+    67% { transform: translate(calc(74vw - 100%), 5svh); }
+    72% { transform: translate(calc(92vw - 100%), 8svh); opacity: 1; }
+    77%, 100% { transform: translate(calc(100vw - 100%), 16svh); opacity: 0; }
+  }
+
+  @keyframes sto { 0%, 16% { transform: translateY(24svh); } 25%, 100% { transform: none; } }
+  /* Ноћу се приближимо посуди, јер је то једини тренутак кад се нешто дешава. */
+  @keyframes posuda {
+    0%, 16% { transform: translateY(42svh); }
+    25%, 46% { transform: none; }
+    62%, 74% { transform: scale(2); }
+    85%, 100% { transform: scale(1.12); }
+  }
+  @keyframes mleko { 0%, 27% { transform: scaleY(0); } 42%, 100% { transform: none; } }
+  @keyframes mlaz { 0%, 25% { transform: scaleY(0); opacity: 1; } 28%, 40% { transform: none; opacity: 1; } 43%, 100% { transform: none; opacity: 0; } }
+  @keyframes kofa {
+    0%, 19% { transform: translateY(-8svh) rotate(0); opacity: 0; }
+    23% { transform: none; opacity: 1; }
+    27%, 40% { transform: rotate(-62deg); opacity: 1; }
+    44% { transform: none; opacity: 1; }
+    47%, 100% { transform: translateY(-8svh); opacity: 0; }
+  }
+  @keyframes skorup {
+    0%, 47% { transform: scaleY(0); clip-path: inset(0); }
+    74%, 85% { transform: none; clip-path: inset(0); }
+    98%, 100% { transform: none; clip-path: inset(0 66% 0 0); }
+  }
+  @keyframes tama { 0%, 43% { opacity: 0; } 53%, 73% { opacity: 0.32; } 83%, 100% { opacity: 0; } }
+  @keyframes rolna {
+    0%, 84% { transform: scale(0.2); opacity: 0; }
+    85.5% { transform: translateX(-4%) scale(0.45) rotate(-60deg); opacity: 1; }
+    98%, 100% { transform: translateX(calc(var(--w) * -0.62)) scale(1.25) rotate(-600deg); opacity: 1; }
   }
 </style>
