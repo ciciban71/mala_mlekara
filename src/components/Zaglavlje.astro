@@ -1,24 +1,87 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
-import { naziv, kontakt } from '../data/sajt';
+import { naziv } from '../data/sajt';
 
-// На телефону стају само везе означене са true.
-const veze: [string, string, boolean?][] = [
+const veze = [
   ['#kako-nastaje', 'Како настаје'],
-  ['#proizvodi', 'Производи', true],
+  ['#proizvodi', 'Производи'],
   ['#porodica', 'Породица'],
-  ['#gde-smo', 'Где смо', true]
+  ['#gde-smo', 'Где смо']
 ];
 ---
 
-<header id="pocetak" class="okvir flex items-center justify-between gap-6 py-4 lg:py-5">
-  <a href="#pocetak" aria-label={`${naziv}, почетак`} class="shrink-0">
-    <Image src={logo} alt="" width={88} densities={[1, 2]} class="h-auto w-18 lg:w-22" loading="eager" />
-  </a>
-  <nav aria-label="Главна навигација">
-    <ul class="flex gap-6 text-base font-semibold md:gap-8">
-      {veze.map(([href, tekst, naTelefonu]) => <li class:list={[!naTelefonu && 'max-md:hidden']}><a class="inline-block py-3 decoration-glina decoration-2 underline-offset-8 hover:underline" href={href}>{tekst}</a></li>)}
-    </ul>
-  </nav>
+<header id="pocetak" class="relative z-30">
+  <div class="okvir flex items-center justify-between gap-6 py-4 lg:py-5">
+    <a href="#pocetak" aria-label={`${naziv}, почетак`} class="shrink-0">
+      <Image src={logo} alt="" width={88} densities={[1, 2]} class="h-auto w-18 lg:w-22" loading="eager" />
+    </a>
+    <nav aria-label="Главна навигација">
+      <ul class="hidden gap-8 text-base font-semibold md:flex">
+        {veze.map(([href, tekst]) => <li><a class="inline-block py-3 decoration-glina decoration-2 underline-offset-8 hover:underline" href={href}>{tekst}</a></li>)}
+      </ul>
+      <!-- Мени за телефон. Отвара се и без скрипте. -->
+      <details id="meni" class="md:hidden">
+        <summary>
+          <span>Мени</span>
+          <svg viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h24"></path><path d="M2 10h24"></path><path d="M2 18h24"></path></svg>
+        </summary>
+        <ul class="lista">
+          {veze.map(([href, tekst]) => <li><a href={href}>{tekst}</a></li>)}
+        </ul>
+      </details>
+    </nav>
+  </div>
 </header>
+
+<style>
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+    margin-right: -0.75rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 1.75rem; height: 1.25rem; overflow: visible; }
+  summary path { transform-origin: center; transition: transform 0.2s, opacity 0.2s; }
+  [open] path:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  [open] path:nth-child(2) { opacity: 0; }
+  [open] path:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .lista {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0 clamp(1.25rem, 4.5vw, 4rem) 1.5rem;
+    background: var(--color-mleko);
+    border-bottom: 1px solid var(--color-braon);
+  }
+  .lista li { border-top: 1px solid var(--color-braon); }
+  .lista a {
+    display: block;
+    padding-block: 0.9rem;
+    font-family: var(--font-vollkorn);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+</style>
+
+<script>
+  const meni = document.getElementById('meni') as HTMLDetailsElement | null;
+  if (meni) {
+    // Мени се затвара кад се изабере веза, притисне Escape или додирне остатак стране.
+    document.addEventListener('click', (e) => {
+      const meta = e.target as Element;
+      if (!meni.contains(meta) || meta.closest('.lista a')) meni.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !meni.open) return;
+      meni.open = false;
+      meni.querySelector('summary')?.focus();
+    });
+  }
+</script>
