@@ -9,7 +9,7 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
 ---
 
 <section id="kako-nastaje" aria-labelledby="kako-naslov">
-  <!-- Наслов, дан, вече и ноћ. На телефону и таблету цела позадина мења боју док се скролује. -->
+  <!-- Наслов, дан, вече и ноћ. Цела позадина мења боју док се скролује, на свим величинама екрана. -->
   <div id="od-dana-do-noci" class="nebo pt-20 lg:pt-32">
     <div class="okvir">
       <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl">Од млека до кајмака, за једну ноћ</h2>
@@ -124,7 +124,7 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
   .sloj span { display: block; height: 7.5rem; background: var(--color-kajmak); }
   .jutro { background: linear-gradient(var(--color-kajmak) 88%, var(--color-mleko)); }
 
-  /* Скрипта на телефону и таблету поставља data-tok и боју --nebo. Без ње остају преливи изнад. */
+  /* Скрипта поставља data-tok и боју --nebo. Без ње остају преливи изнад. */
   .nebo[data-tok] { background: var(--nebo); color: var(--color-braon); }
   .nebo[data-tok] .korak { background: none; color: inherit; }
   .nebo[data-tok] .korak, .nebo[data-tok] h2 { transition: color 0.2s; }
@@ -161,8 +161,6 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
   const sloj = nebo?.querySelector<HTMLElement>('.sloj');
 
   if (nebo && vece && noc && mesec && sloj) {
-    // Телефони и таблети, и усправно и положено. Рачунар задржава преливе између корака.
-    const uredjaj = matchMedia('(max-width: 64rem), (hover: none) and (pointer: coarse)');
     const mirno = matchMedia('(prefers-reduced-motion: reduce)');
     const izmedju = (x: number) => Math.min(1, Math.max(0, x));
     const boja = (tacke: [number, Boja][], p: number) => {
@@ -179,16 +177,10 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
       const visina = document.documentElement.clientHeight;
       const vrhNoci = noc.getBoundingClientRect().top / visina;
 
-      // Кајмак се диже и на рачунару и на телефону.
       sloj.style.transform = mirno.matches ? '' : `translateY(${94 * (1 - izmedju((0.3 - vrhNoci) / 0.75))}%)`;
 
-      if (!uredjaj.matches) {
-        delete nebo.dataset.tok;
-        mesec.style.cssText = '';
-        return;
-      }
       // Све је у висинама екрана. Сумрак почиње кад врх овог дела изађе са екрана, да се не види ивица боје,
-      // а мрак тек кад се сумрак заврши: на таблету се више корака види одједном.
+      // а мрак тек кад се сумрак заврши: на високом екрану се више корака види одједном.
       const vrhVeceri = vece.getBoundingClientRect().top / visina;
       const pocetak = Math.min(0.6, vrhVeceri - nebo.getBoundingClientRect().top / visina);
       const kraj = pocetak - 0.4;
@@ -216,7 +208,6 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
       { rootMargin: '50% 0px' }
     ).observe(nebo);
     addEventListener('resize', zakazi);
-    uredjaj.addEventListener('change', zakazi);
     mirno.addEventListener('change', zakazi);
     nacrtaj();
   }

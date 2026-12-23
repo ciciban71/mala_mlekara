@@ -50,3 +50,5 @@ The base path is `/mala_mlekara`. Never type it by hand: use `import.meta.env.BA
 ## Workflow
 
 After changes, run `npm run build` and `npm run check`, then commit and push to GitHub.
+
+Look at every visual change on a phone (390 px), a tablet upright and sideways (820 and 1180 px) and a computer (1440 and 1920 px) before calling it done. An effect must work on all of them; do not limit it to some screen sizes without asking the owner.
