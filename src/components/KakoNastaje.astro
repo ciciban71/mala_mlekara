@@ -8,49 +8,52 @@ import sir from '../assets/proizvodi/mladi_sir.webp';
 const sizes = '(min-width: 48rem) 42vw, 100vw';
 ---
 
-<section id="kako-nastaje" class="pt-20 lg:pt-32" aria-labelledby="kako-naslov">
-  <div class="okvir">
-    <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl">Од млека до кајмака, за једну ноћ</h2>
+<section id="kako-nastaje" aria-labelledby="kako-naslov">
+  <!-- Наслов, дан, вече и ноћ. На телефону и таблету цела позадина мења боју док се скролује. -->
+  <div id="od-dana-do-noci" class="nebo pt-20 lg:pt-32">
+    <div class="okvir">
+      <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl">Од млека до кајмака, за једну ноћ</h2>
+    </div>
+
+    <article class="korak dan">
+      <div class="okvir mreza">
+        <Image src={kuvanje} alt="Млеко се кува у великом казану, пара се диже" widths={[325]} sizes={sizes} class="foto" />
+        <div class="opis">
+          <p class="vreme">Дан</p>
+          <h3>Прво кувамо млеко</h3>
+          <p>Свако млеко прво проверимо. Онда га кувамо на 95 степени.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="korak vece tamno">
+      <div class="okvir mreza obrnuto">
+        <Image src={kante} alt="Посуде са разливеним млеком на полицама коморе" widths={[440]} sizes={sizes} class="foto" />
+        <div class="opis">
+          <p class="vreme">Вече</p>
+          <h3>Разлијемо га у посуде</h3>
+          <p>Вруће млеко иде у комору за кајмачење. Пар сати стоји на топлом, а онда почиње да се хлади.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Ноћ: слој кајмака на дну расте док посетилац прелази овај део. -->
+    <article class="korak noc tamno">
+      <svg class="mesec" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M66 12a40 40 0 1 0 22 56A34 34 0 0 1 66 12Z"></path>
+        <path d="M22 42l14-7M19 50l20-9M19 58l24-11M22 66l25-11M27 73l26-11M34 80l25-10M43 85l24-8M27 34l8-4" stroke-width="1"></path>
+      </svg>
+      <div class="okvir nocni">
+        <p class="vreme">Ноћ</p>
+        <h3>Не дирамо ништа.</h3>
+        <p class="mx-auto max-w-[34ch]">Кајмак се полако хвата на површини. То не може да се пожури.</p>
+      </div>
+      <div class="sloj" aria-hidden="true">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c70-22 130-20 210-6s120 20 200 2 150-28 240-8 130 22 220 4 140-24 230-6 150 18 340-8v50H0Z"></path></svg>
+        <span></span>
+      </div>
+    </article>
   </div>
-
-  <article class="korak dan">
-    <div class="okvir mreza">
-      <Image src={kuvanje} alt="Млеко се кува у великом казану, пара се диже" widths={[325]} sizes={sizes} class="foto" />
-      <div class="opis">
-        <p class="vreme">Дан</p>
-        <h3>Прво кувамо млеко</h3>
-        <p>Свако млеко прво проверимо. Онда га кувамо на 95 степени.</p>
-      </div>
-    </div>
-  </article>
-
-  <article class="korak vece tamno">
-    <div class="okvir mreza obrnuto">
-      <Image src={kante} alt="Посуде са разливеним млеком на полицама коморе" widths={[440]} sizes={sizes} class="foto" />
-      <div class="opis">
-        <p class="vreme">Вече</p>
-        <h3>Разлијемо га у посуде</h3>
-        <p>Вруће млеко иде у комору за кајмачење. Пар сати стоји на топлом, а онда почиње да се хлади.</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- Ноћ: слој кајмака на дну расте док посетилац прелази овај део. -->
-  <article class="korak noc tamno">
-    <svg class="mesec" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-      <path d="M66 12a40 40 0 1 0 22 56A34 34 0 0 1 66 12Z"></path>
-      <path d="M22 42l14-7M19 50l20-9M19 58l24-11M22 66l25-11M27 73l26-11M34 80l25-10M43 85l24-8M27 34l8-4" stroke-width="1"></path>
-    </svg>
-    <div class="okvir nocni">
-      <p class="vreme">Ноћ</p>
-      <h3>Не дирамо ништа.</h3>
-      <p class="mx-auto max-w-[34ch]">Кајмак се полако хвата на површини. То не може да се пожури.</p>
-    </div>
-    <div class="sloj" aria-hidden="true">
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c70-22 130-20 210-6s120 20 200 2 150-28 240-8 130 22 220 4 140-24 230-6 150 18 340-8v50H0Z"></path></svg>
-      <span></span>
-    </div>
-  </article>
 
   <article class="korak jutro">
     <div class="okvir mreza">
@@ -121,18 +124,13 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
   .sloj span { display: block; height: 7.5rem; background: var(--color-kajmak); }
   .jutro { background: linear-gradient(var(--color-kajmak) 88%, var(--color-mleko)); }
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      /* Преко променљиве, јер минификатор име временске линије иначе упише у animation и прегледачи то одбију. */
-      .noc { --tok: --noc; view-timeline: --noc block; }
-      .sloj {
-        animation: hvatanje linear both;
-        animation-timeline: var(--tok);
-        animation-range: entry 70% exit 45%;
-      }
-    }
-  }
-  @keyframes hvatanje { from { transform: translateY(94%); } to { transform: none; } }
+  /* Скрипта на телефону и таблету поставља data-tok и боју --nebo. Без ње остају преливи изнад. */
+  .nebo[data-tok] { background: var(--nebo); color: var(--color-braon); }
+  .nebo[data-tok] .korak { background: none; color: inherit; }
+  .nebo[data-tok] .korak, .nebo[data-tok] h2 { transition: color 0.2s; }
+  .nebo[data-tok='suton'] .vreme { color: inherit; }
+  .nebo[data-tok='tama'] { color: var(--color-mleko); }
+  .nebo[data-tok='tama'] .vreme { color: inherit; }
 
   @media (min-width: 48rem) {
     .mreza { grid-template-columns: 1fr 1fr; }
@@ -140,3 +138,86 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
     .obrnuto .opis { justify-self: end; }
   }
 </style>
+
+<script>
+  // Дан прелази у ноћ док се скролује. Рачуна се у скрипти, а не са animation-timeline,
+  // јер старији iPhone уређаји то својство немају.
+  type Boja = [number, number, number];
+  const DAN_VECE: [number, Boja][] = [
+    [0, [251, 247, 238]],
+    [0.35, [233, 205, 180]],
+    [0.65, [178, 112, 92]],
+    [1, [122, 74, 69]]
+  ];
+  const VECE_NOC: [number, Boja][] = [
+    [0, [122, 74, 69]],
+    [1, [22, 29, 47]]
+  ];
+
+  const nebo = document.getElementById('od-dana-do-noci');
+  const vece = nebo?.querySelector<HTMLElement>('.vece');
+  const noc = nebo?.querySelector<HTMLElement>('.noc');
+  const mesec = nebo?.querySelector<SVGElement>('.mesec');
+  const sloj = nebo?.querySelector<HTMLElement>('.sloj');
+
+  if (nebo && vece && noc && mesec && sloj) {
+    // Телефони и таблети, и усправно и положено. Рачунар задржава преливе између корака.
+    const uredjaj = matchMedia('(max-width: 64rem), (hover: none) and (pointer: coarse)');
+    const mirno = matchMedia('(prefers-reduced-motion: reduce)');
+    const izmedju = (x: number) => Math.min(1, Math.max(0, x));
+    const boja = (tacke: [number, Boja][], p: number) => {
+      const k = Math.max(1, tacke.findIndex(([t]) => t >= p));
+      const [t0, a] = tacke[k - 1];
+      const [t1, b] = tacke[k];
+      const u = (p - t0) / (t1 - t0);
+      return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * u)).join(' ')})`;
+    };
+
+    let zakazano = false;
+    const nacrtaj = () => {
+      zakazano = false;
+      const visina = document.documentElement.clientHeight;
+      const vrhNoci = noc.getBoundingClientRect().top / visina;
+
+      // Кајмак се диже и на рачунару и на телефону.
+      sloj.style.transform = mirno.matches ? '' : `translateY(${94 * (1 - izmedju((0.3 - vrhNoci) / 0.75))}%)`;
+
+      if (!uredjaj.matches) {
+        delete nebo.dataset.tok;
+        mesec.style.cssText = '';
+        return;
+      }
+      // Све је у висинама екрана. Сумрак почиње кад врх овог дела изађе са екрана, да се не види ивица боје,
+      // а мрак тек кад се сумрак заврши: на таблету се више корака види одједном.
+      const vrhVeceri = vece.getBoundingClientRect().top / visina;
+      const pocetak = Math.min(0.6, vrhVeceri - nebo.getBoundingClientRect().top / visina);
+      const kraj = pocetak - 0.4;
+      const pocetakMraka = Math.min(0.75, kraj + (vrhNoci - vrhVeceri) - 0.08);
+      const sumrak = izmedju((pocetak - vrhVeceri) / 0.4);
+      const mrak = izmedju((pocetakMraka - vrhNoci) / 0.4);
+      nebo.style.setProperty('--nebo', mrak > 0 ? boja(VECE_NOC, mrak) : boja(DAN_VECE, sumrak));
+      nebo.dataset.tok = sumrak > 0.63 ? 'tama' : sumrak > 0.05 ? 'suton' : 'dan';
+      mesec.style.opacity = String(mrak);
+      mesec.style.transform = mirno.matches ? '' : `translateY(${(1 - mrak) * 5}rem)`;
+    };
+    const zakazi = () => {
+      if (zakazano) return;
+      zakazano = true;
+      requestAnimationFrame(nacrtaj);
+    };
+
+    // Слуша скроловање само док је овај део близу екрана.
+    new IntersectionObserver(
+      ([u]) => {
+        if (u.isIntersecting) addEventListener('scroll', zakazi, { passive: true });
+        else removeEventListener('scroll', zakazi);
+        zakazi();
+      },
+      { rootMargin: '50% 0px' }
+    ).observe(nebo);
+    addEventListener('resize', zakazi);
+    uredjaj.addEventListener('change', zakazi);
+    mirno.addEventListener('change', zakazi);
+    nacrtaj();
+  }
+</script>
