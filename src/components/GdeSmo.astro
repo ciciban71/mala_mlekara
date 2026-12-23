@@ -3,7 +3,7 @@ import { PREGLED, kontakt, mapaUputstva, mapaUgradjena } from '../data/sajt';
 ---
 
 <section id="gde-smo" class="bg-kajmak" aria-labelledby="gde-smo-naslov">
-  <div class="okvir grid gap-x-20 gap-y-14 py-20 lg:grid-cols-2 lg:py-28 siroko:grid-cols-1 siroko:gap-y-10 siroko:py-16">
+  <div class="okvir grid gap-x-20 gap-y-14 py-20 lg:gap-y-10 lg:py-16">
     <div>
       <h2 id="gde-smo-naslov" class="text-5xl lg:text-7xl">Где смо</h2>
       <dl class="mt-9 border-t border-braon">
@@ -26,7 +26,7 @@ import { PREGLED, kontakt, mapaUputstva, mapaUgradjena } from '../data/sajt';
         </div>
       </dl>
     </div>
-    <div id="mapa" class="lg:pt-6 siroko:pt-0">
+    <div id="mapa">
       <button type="button" class="mapa" data-mapa={mapaUgradjena}>
         <strong class="font-serif text-2xl font-semibold">Прикажите мапу</strong>
         <span class="text-base">Учитава се са Google-а тек кад притиснете.</span>
@@ -55,8 +55,8 @@ import { PREGLED, kontakt, mapaUputstva, mapaUgradjena } from '../data/sajt';
   }
   .mapa:hover { background: var(--color-mleko); }
   /* Рачунар: подаци стоје у једном реду, а мапа је узана трака док је неко не отвори. */
-  @media (min-width: 75rem) {
-    dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 3rem; border-bottom: 1px solid var(--color-braon); }
+  @media (min-width: 64rem) {
+    dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 2rem; border-bottom: 1px solid var(--color-braon); }
     dl > div { border-bottom: 0; }
     .mapa { flex-direction: row; gap: 1.25rem; min-height: 5.5rem; padding-block: 1rem; }
   }
