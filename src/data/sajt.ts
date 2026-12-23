@@ -9,7 +9,7 @@ export const naziv = 'Мала млекара Јанић';
 export const kontakt = {
   telefon: { prikaz: '+381 604 558 369', tel: '+381604558369', potvrdjeno: true },
   radnoVreme: {
-    redovi: ['Понедељак–субота, 8–16 ч', 'Недеља, 7–12 ч'],
+    redovi: ['Понедељак–Субота, 8–16 ч', 'Недеља, 7–12 ч'],
     /** Исто то, за претраживаче. */
     schema: ['Mo-Sa 08:00-16:00', 'Su 07:00-12:00'],
     potvrdjeno: true
