@@ -10,9 +10,9 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
 
 <section id="kako-nastaje" aria-labelledby="kako-naslov">
   <!-- Наслов, дан, вече и ноћ. Цела позадина мења боју док се скролује, на свим величинама екрана. -->
-  <div id="od-dana-do-noci" class="nebo pt-20 lg:pt-32">
-    <div class="okvir">
-      <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl">Од млека до кајмака, за једну ноћ</h2>
+  <div id="od-dana-do-noci" class="nebo pt-20 lg:pt-32 siroko:pt-20">
+    <div class="okvir @container">
+      <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl siroko:preko [--odnos:15.8]">Од млека до кајмака, за једну ноћ</h2>
     </div>
 
     <article class="korak dan">
@@ -43,10 +43,10 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
         <path d="M66 12a40 40 0 1 0 22 56A34 34 0 0 1 66 12Z"></path>
         <path d="M22 42l14-7M19 50l20-9M19 58l24-11M22 66l25-11M27 73l26-11M34 80l25-10M43 85l24-8M27 34l8-4" stroke-width="1"></path>
       </svg>
-      <div class="okvir nocni">
+      <div class="okvir nocni @container">
         <p class="vreme">Ноћ</p>
         <h3>Не дирамо ништа.</h3>
-        <p class="mx-auto max-w-[34ch]">Кајмак се полако хвата на површини. То не може да се пожури.</p>
+        <p class="mx-auto max-w-[34ch] siroko:max-w-none">Кајмак се полако хвата на површини. То не може да се пожури.</p>
       </div>
       <div class="sloj" aria-hidden="true">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c70-22 130-20 210-6s120 20 200 2 150-28 240-8 130 22 220 4 140-24 230-6 150 18 340-8v50H0Z"></path></svg>
@@ -137,6 +137,23 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
     .obrnuto .foto { order: 2; }
     .obrnuto .opis { justify-self: end; }
   }
+
+  /* Рачунар: мања слика и крупан текст поред ње, без празног простора између корака. */
+  @media (min-width: 75rem) {
+    .korak { padding-block: 3rem; }
+    .mreza { grid-template-columns: 30rem 1fr; column-gap: 4.5rem; }
+    .mreza.obrnuto { grid-template-columns: 1fr minmax(0, 38rem); }
+    .foto { aspect-ratio: 4 / 3; }
+    .obrnuto .foto { aspect-ratio: 8 / 5; }
+    .opis { max-width: none; }
+    .obrnuto .opis { justify-self: start; }
+    .opis h3 { font-size: clamp(4.5rem, 6vw, 6.5rem); line-height: 1; }
+    .opis p:last-child { max-width: 34ch; font-size: 1.35rem; }
+    .noc { min-height: 0; padding-block: 4.5rem 10rem; }
+    .nocni h3 { font-size: calc(100cqi / 8.7); white-space: nowrap; }
+    .mesec { --uspon: 1.5rem; top: 2rem; width: 5rem; }
+    .sloj span { height: 4.5rem; }
+  }
 </style>
 
 <script>
@@ -175,9 +192,12 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
     const nacrtaj = () => {
       zakazano = false;
       const visina = document.documentElement.clientHeight;
-      const vrhNoci = noc.getBoundingClientRect().top / visina;
+      const okvirNoci = noc.getBoundingClientRect();
+      const vrhNoci = okvirNoci.top / visina;
 
-      sloj.style.transform = mirno.matches ? '' : `translateY(${94 * (1 - izmedju((0.3 - vrhNoci) / 0.75))}%)`;
+      // Кајмак је сав горе кад дно ноћи стигне до средине екрана.
+      const krajKajmaka = Math.max(-0.45, 0.55 - okvirNoci.height / visina);
+      sloj.style.transform = mirno.matches ? '' : `translateY(${94 * (1 - izmedju((0.3 - vrhNoci) / (0.3 - krajKajmaka)))}%)`;
 
       // Све је у висинама екрана. Сумрак почиње кад врх овог дела изађе са екрана, да се не види ивица боје,
       // а мрак тек кад се сумрак заврши: на високом екрану се више корака види одједном.
@@ -190,7 +210,7 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
       nebo.style.setProperty('--nebo', mrak > 0 ? boja(VECE_NOC, mrak) : boja(DAN_VECE, sumrak));
       nebo.dataset.tok = sumrak > 0.63 ? 'tama' : sumrak > 0.05 ? 'suton' : 'dan';
       mesec.style.opacity = String(mrak);
-      mesec.style.transform = mirno.matches ? '' : `translateY(${(1 - mrak) * 5}rem)`;
+      mesec.style.transform = mirno.matches ? '' : `translateY(calc(var(--uspon, 5rem) * ${1 - mrak}))`;
     };
     const zakazi = () => {
       if (zakazano) return;
