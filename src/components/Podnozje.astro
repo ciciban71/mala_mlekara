@@ -9,7 +9,7 @@ import { naziv, kontakt } from '../data/sajt';
     <Image src={logo} alt="" width={120} densities={[1, 2]} class="h-auto w-28" />
     <div class="grow">
       <p class="font-serif text-2xl font-semibold lg:text-3xl">{naziv}</p>
-      <p>{kontakt.adresa.ulica}, {kontakt.adresa.mesto}</p>
+      <p>{kontakt.adresa.ulica}, {kontakt.adresa.postanskiBroj} {kontakt.adresa.mesto}</p>
     </div>
     <a href="#pocetak" class="veza py-3">Назад на почетак</a>
   </div>

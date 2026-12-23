@@ -27,12 +27,13 @@ const podaci = {
   address: {
     '@type': 'PostalAddress',
     streetAddress: kontakt.adresa.ulica,
-    addressLocality: 'Краљево',
-    postalCode: '36000',
+    addressLocality: kontakt.adresa.mesto,
+    postalCode: kontakt.adresa.postanskiBroj,
     addressCountry: 'RS'
   },
   geo: { '@type': 'GeoCoordinates', latitude: kontakt.lat, longitude: kontakt.lng },
-  ...(kontakt.telefon.tel ? { telephone: kontakt.telefon.tel } : {})
+  telephone: kontakt.telefon.tel,
+  openingHours: kontakt.radnoVreme.schema
 };
 ---
 
