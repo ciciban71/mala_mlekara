@@ -203,10 +203,12 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
       // а мрак тек кад се сумрак заврши: на високом екрану се више корака види одједном.
       const vrhVeceri = vece.getBoundingClientRect().top / visina;
       const pocetak = Math.min(0.6, vrhVeceri - nebo.getBoundingClientRect().top / visina);
-      const kraj = pocetak - 0.4;
-      const pocetakMraka = Math.min(0.75, kraj + (vrhNoci - vrhVeceri) - 0.08);
-      const sumrak = izmedju((pocetak - vrhVeceri) / 0.4);
-      const mrak = izmedju((pocetakMraka - vrhNoci) / 0.4);
+      const visinaVeceri = vrhNoci - vrhVeceri;
+      // На високом екрану су прелази краћи, да мрак падне док је наслов ноћи још на екрану.
+      const trajanje = Math.min(0.4, Math.max(0.12, (pocetak + visinaVeceri - 0.28) / 2));
+      const pocetakMraka = Math.min(0.75, pocetak - trajanje + visinaVeceri - 0.08);
+      const sumrak = izmedju((pocetak - vrhVeceri) / trajanje);
+      const mrak = izmedju((pocetakMraka - vrhNoci) / trajanje);
       nebo.style.setProperty('--nebo', mrak > 0 ? boja(VECE_NOC, mrak) : boja(DAN_VECE, sumrak));
       nebo.dataset.tok = sumrak > 0.63 ? 'tama' : sumrak > 0.05 ? 'suton' : 'dan';
       mesec.style.opacity = String(mrak);

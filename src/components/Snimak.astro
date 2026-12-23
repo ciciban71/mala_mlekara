@@ -38,6 +38,8 @@ const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/video/${fajl}`;
   }
   .natpis svg { flex: none; color: var(--color-glina); }
   .snimak:hover .natpis { background: var(--color-kajmak); }
+  /* Рачунар: натпис испуњава целу ширину снимка, да поред њега не вири танка ивица слике. */
+  @media (min-width: 75rem) { .natpis { right: 0; } }
   :global(video.pusten) { display: block; width: 100%; background: var(--color-noc); }
 </style>
 
