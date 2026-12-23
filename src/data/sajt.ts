@@ -7,9 +7,14 @@ export const naziv = 'Мала млекара Јанић';
 
 /** potvrdjeno: false значи да власник још треба да потврди податак. */
 export const kontakt = {
-  telefon: { prikaz: '+381 XX XXX XXXX', tel: null as string | null, potvrdjeno: false },
-  radnoVreme: { prikaz: 'Понедељак–субота, 7–19 ч', potvrdjeno: false },
-  adresa: { ulica: 'Жича бб', mesto: '36000 Краљево' },
+  telefon: { prikaz: '+381 604 558 369', tel: '+381604558369', potvrdjeno: true },
+  radnoVreme: {
+    redovi: ['Понедељак–Субота, 8–16 ч', 'Недеља, 7–12 ч'],
+    /** Исто то, за претраживаче. */
+    schema: ['Mo-Sa 08:00-16:00', 'Su 07:00-12:00'],
+    potvrdjeno: true
+  },
+  adresa: { ulica: 'Дејана Брђовића 3', postanskiBroj: '36221', mesto: 'Жича, Краљево' },
   lat: 43.7013693,
   lng: 20.6513802
 };
