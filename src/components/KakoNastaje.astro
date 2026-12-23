@@ -8,13 +8,13 @@ import sir from '../assets/proizvodi/mladi_sir.webp';
 const sizes = '(min-width: 48rem) 42vw, 100vw';
 ---
 
-<section id="kako-nastaje" class="pt-20 lg:pt-32" aria-labelledby="kako-naslov">
-  <div class="okvir">
-    <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl">Од млека до кајмака, за једну ноћ</h2>
-  </div>
+<section id="kako-nastaje" aria-labelledby="kako-naslov">
+  <!-- Наслов, дан, вече и ноћ. На телефону и таблету цела позадина мења боју док се скролује. -->
+  <div id="od-dana-do-noci" class="nebo pt-20 lg:pt-32">
+    <div class="okvir">
+      <h2 id="kako-naslov" class="max-w-[15ch] text-5xl lg:text-7xl">Од млека до кајмака, за једну ноћ</h2>
+    </div>
 
-  <!-- Дан, вече и ноћ. На телефону цела позадина мења боју док се скролује. -->
-  <div id="od-dana-do-noci" class="nebo">
     <article class="korak dan">
       <div class="okvir mreza">
         <Image src={kuvanje} alt="Млеко се кува у великом казану, пара се диже" widths={[325]} sizes={sizes} class="foto" />
@@ -124,9 +124,10 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
   .sloj span { display: block; height: 7.5rem; background: var(--color-kajmak); }
   .jutro { background: linear-gradient(var(--color-kajmak) 88%, var(--color-mleko)); }
 
-  /* Скрипта на телефону поставља data-tok и боју --nebo. Без ње остају преливи изнад. */
+  /* Скрипта на телефону и таблету поставља data-tok и боју --nebo. Без ње остају преливи изнад. */
   .nebo[data-tok] { background: var(--nebo); color: var(--color-braon); }
-  .nebo[data-tok] .korak { background: none; color: inherit; transition: color 0.2s; }
+  .nebo[data-tok] .korak { background: none; color: inherit; }
+  .nebo[data-tok] .korak, .nebo[data-tok] h2 { transition: color 0.2s; }
   .nebo[data-tok='suton'] .vreme { color: inherit; }
   .nebo[data-tok='tama'] { color: var(--color-mleko); }
   .nebo[data-tok='tama'] .vreme { color: inherit; }
@@ -160,7 +161,8 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
   const sloj = nebo?.querySelector<HTMLElement>('.sloj');
 
   if (nebo && vece && noc && mesec && sloj) {
-    const telefon = matchMedia('(max-width: 47.99rem)');
+    // Телефони и таблети, и усправно и положено. Рачунар задржава преливе између корака.
+    const uredjaj = matchMedia('(max-width: 64rem), (hover: none) and (pointer: coarse)');
     const mirno = matchMedia('(prefers-reduced-motion: reduce)');
     const izmedju = (x: number) => Math.min(1, Math.max(0, x));
     const boja = (tacke: [number, Boja][], p: number) => {
@@ -180,13 +182,19 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
       // Кајмак се диже и на рачунару и на телефону.
       sloj.style.transform = mirno.matches ? '' : `translateY(${94 * (1 - izmedju((0.3 - vrhNoci) / 0.75))}%)`;
 
-      if (!telefon.matches) {
+      if (!uredjaj.matches) {
         delete nebo.dataset.tok;
         mesec.style.cssText = '';
         return;
       }
-      const sumrak = izmedju((0.6 - vece.getBoundingClientRect().top / visina) / 0.5);
-      const mrak = izmedju((0.75 - vrhNoci) / 0.5);
+      // Све је у висинама екрана. Сумрак почиње кад врх овог дела изађе са екрана, да се не види ивица боје,
+      // а мрак тек кад се сумрак заврши: на таблету се више корака види одједном.
+      const vrhVeceri = vece.getBoundingClientRect().top / visina;
+      const pocetak = Math.min(0.6, vrhVeceri - nebo.getBoundingClientRect().top / visina);
+      const kraj = pocetak - 0.4;
+      const pocetakMraka = Math.min(0.75, kraj + (vrhNoci - vrhVeceri) - 0.08);
+      const sumrak = izmedju((pocetak - vrhVeceri) / 0.4);
+      const mrak = izmedju((pocetakMraka - vrhNoci) / 0.4);
       nebo.style.setProperty('--nebo', mrak > 0 ? boja(VECE_NOC, mrak) : boja(DAN_VECE, sumrak));
       nebo.dataset.tok = sumrak > 0.63 ? 'tama' : sumrak > 0.05 ? 'suton' : 'dan';
       mesec.style.opacity = String(mrak);
@@ -208,6 +216,7 @@ const sizes = '(min-width: 48rem) 42vw, 100vw';
       { rootMargin: '50% 0px' }
     ).observe(nebo);
     addEventListener('resize', zakazi);
+    uredjaj.addEventListener('change', zakazi);
     mirno.addEventListener('change', zakazi);
     nacrtaj();
   }
