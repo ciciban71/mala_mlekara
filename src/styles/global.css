@@ -12,9 +12,6 @@
   --color-glina: #a6472c;
   --color-sumrak: #7a4a45;
   --color-noc: #161d2f;
-
-  /* Рачунар. Испод тога важи распоред за телефон и таблет. */
-  --breakpoint-siroko: 75rem;
 }
 
 @theme inline {

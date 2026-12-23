@@ -13,8 +13,8 @@ import { krave } from '../data/sajt';
     <ul class="imena" aria-label="Имена наших крава">
       {krave.map((ime) => <li>{ime}</li>)}
     </ul>
-    <div class="siroko:grid siroko:grid-cols-[1fr_22rem] siroko:gap-x-10">
-      <p class="mb-8 max-w-[36ch] siroko:text-xl siroko:leading-relaxed">Дан почиње у шест. Зиму проводе у штали, а остатак године напољу, на испаши.</p>
+    <div class="lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-10">
+      <p class="mb-8 max-w-[36ch] xl:text-xl xl:leading-relaxed">Дан почиње у шест. Зиму проводе у штали, а остатак године напољу, на испаши.</p>
       <div class="max-w-[26rem]">
         <Snimak fajl="jutro.mp4" poster={poster} naslov="Јутро на газдинству" trajanje="1 мин" odnos="1" />
       </div>
@@ -44,10 +44,10 @@ import { krave } from '../data/sajt';
     .krave { grid-template-columns: 45vw 1fr; }
     .portret { max-height: none; position: sticky; top: 0; height: 100vh; }
   }
-  @media (min-width: 75rem) {
+  @media (min-width: 64rem) {
     /* Висину одређује текст, слика само попуњава свој део. */
     .portret { position: static; height: 0; min-height: 100%; }
     .sadrzaj { padding-block: 4.5rem; }
-    .imena { font-size: clamp(4.6rem, 6.2vw, 7.5rem); }
+    .imena { font-size: min(6.1vw, 7.5rem); }
   }
 </style>
