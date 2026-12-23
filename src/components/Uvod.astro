@@ -35,9 +35,10 @@ const cinjenice = [
   </div>
 
   <div class="okvir mt-10 lg:mt-14">
-    <ul class="grid border-y border-braon max-sm:divide-y sm:grid-cols-3">
+    <!-- Ступци су широки колико и текст, па је размак између њих свуда исти. -->
+    <ul class="border-y border-braon max-md:divide-y md:flex md:justify-between md:gap-x-6">
       {cinjenice.map(([a, b]) => (
-        <li class="py-5 pr-5">
+        <li class="py-5">
           <strong class="block font-serif text-xl font-semibold leading-tight lg:text-2xl">{a}</strong>
           <span class="text-base">{b}</span>
         </li>
