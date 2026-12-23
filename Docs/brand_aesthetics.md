@@ -8,11 +8,11 @@ This document defines the unified brand system for a **Mala Mlekara Janić**, en
 
 | Name | Hex | Usage |
 |-----|-----|------|
-| White | `#ffffff` | Primary background, cleanliness, space |
-| Light Ice | `#e2f0fd` | Secondary backgrounds, sections, cards |
-| Primary Blue | `#046bd2` | Primary actions, links, emphasis |
-| Accent Green | `#8ac542` | Positive highlights, success states (sparingly) |
-| Deep Blue | `#0e5faa` | Headings, body text, trust anchor |
+| Mleko | `#fbf7ee` | Page background |
+| Kajmak | `#f5e6b3` | Warm sections, highlights |
+| Braon | `#3e2a21` | Text, rules, footer (from the logo) |
+| Glina | `#a6472c` | Small accents (from the clay bowl) |
+| Plava | `#0e5faa` | Buttons and actions only |
 
 ### Color Usage Rules
 - Do not introduce new colors unless explicitly required

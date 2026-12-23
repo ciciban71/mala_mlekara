@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
+import { PREGLED, naziv, kontakt } from '../data/sajt';
 
 interface Props {
   title?: string;
@@ -7,38 +9,60 @@ interface Props {
 }
 
 const {
-  title = 'Мала Млекара Јанић - Свежи млечни производи из Шумадије',
-  description = 'Породична фарма која већ три генерације производи најквалитетније млечне производе. Свеже млеко, домаћи сиреви, јогурт и павлака – директно од наших крава до ваше трпезе.'
+  title = 'Кајмак из Жиче | Мала млекара Јанић',
+  description = 'Породична млекара у Жичи код Краљева. Кајмак од млека и соли, млади, зрели и ситан сир.'
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const slika = new URL(`${base}/og.jpg`, Astro.site).href;
+
+const podaci = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: naziv,
+  description,
+  url,
+  image: slika,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: kontakt.adresa.ulica,
+    addressLocality: 'Краљево',
+    postalCode: '36000',
+    addressCountry: 'RS'
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: kontakt.lat, longitude: kontakt.lng },
+  ...(kontakt.telefon.tel ? { telephone: kontakt.telefon.tel } : {})
+};
 ---
 
 <!doctype html>
 <html lang="sr-Cyrl">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/mala_mlekara/images/logo.svg" />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- Open Graph / Facebook -->
+    {PREGLED && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+    <meta name="theme-color" content="#fbf7ee" />
+    <Font cssVariable="--font-vollkorn" preload={[{ weight: '600', style: 'normal' }]} />
+    <Font cssVariable="--font-commissioner" preload={[{ weight: '400', style: 'normal' }]} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:site_name" content={naziv} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-
-    <!-- Preconnect for Google Maps -->
-    <link rel="preconnect" href="https://www.google.com" />
-    <link rel="preconnect" href="https://maps.googleapis.com" />
-    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin />
-
-    <title>{title}</title>
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={slika} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(podaci)} />
   </head>
-  <body class="antialiased">
+  <body>
+    <a href="#sadrzaj" class="dugme sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">Пређи на садржај</a>
     <slot />
   </body>
 </html>

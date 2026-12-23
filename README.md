@@ -1,10 +1,10 @@
 # Mala Mlekara Janić - Sajt
 
-Sajt porodične mlekare iz Šumadije, napravljen u Astro-u sa Tailwind CSS-om.
+Sajt porodične mlekare iz Žiče kod Kraljeva, napravljen u Astro-u sa Tailwind CSS-om.
 
 ## Tehnički zahtevi
 
-- **Node.js**: verzija 18.20.8 ili novija (ili 20.3.0+, ili 22+)
+- **Node.js**: verzija 22.23.4 ili novija
 - **npm**: verzija 9.6.5 ili novija
 
 ## Instalacija
@@ -33,63 +33,21 @@ npm run build
 npm run preview
 ```
 
-## Deployment na GitHub Pages
+## Objavljivanje
 
-Sajt je konfigurisan za automatski deployment na GitHub Pages pomoću GitHub Actions.
+Svaki push na `main` pravi, proverava i objavljuje pregled na https://ciciban71.github.io/mala_mlekara/. Pregled je skriven od pretraživača.
 
-### Koraci:
-
-1. Kreirajte GitHub repozitorijum nazvan `mala-mlekara-janic`
-2. U `astro.config.mjs` zamenite `USERNAME` sa vašim GitHub korisničkim imenom
-3. Push-ujte projekat na GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/mala-mlekara-janic.git
-   git push -u origin main
-   ```
-4. U GitHub repozitorijumu:
-   - Idite na Settings → Pages
-   - Pod "Source" izaberite "GitHub Actions"
-5. Deployment će se automatski pokrenuti nakon svakog push-a na main granu
-
-Vaš sajt će biti dostupan na: `https://USERNAME.github.io/mala-mlekara-janic/`
-
-## Struktura projekta
-
-```
-mala-mlekara-janic/
-├── src/
-│   ├── components/      # Astro komponente
-│   ├── layouts/         # Layout komponente
-│   ├── pages/           # Stranice (index.astro)
-│   └── styles/          # Globalni CSS
-├── public/              # Statički fajlovi
-├── astro.config.mjs     # Astro konfiguracija
-├── tailwind.config.mjs  # Tailwind konfiguracija
-└── package.json
-```
+Za pravi domen build se pokreće sa `SITE_URL=https://domen`, `BASE_PATH=/` i `PUBLIC_LIVE=true`.
 
 ## Ažuriranje sadržaja
 
-### Tekst
-Sav sadržaj se nalazi u komponentama u `src/components/` folderu:
-- Hero.astro - Glavna sekcija
-- About.astro - O nama
-- Products.astro - Proizvodi
-- Gallery.astro - Galerija
-- Contact.astro - Kontakt
+- Telefon, adresa, radno vreme, imena krava i članci: `src/data/sajt.ts`
+- Proizvodi: `src/data/proizvodi.ts`
+- Tekstovi delova strane: `src/components/`
+- Slike: `src/assets/` (Astro ih sam smanjuje)
+- Snimci: `public/video/`
 
-### Slike i video
-Trenutno koriste placeholdere. Za dodavanje pravih slika:
-1. Dodajte slike u `public/images/` folder
-2. Zamenite `<PlaceholderImage />` komponente sa `<img>` tagovima
-3. Primer: `<img src="/images/farma.jpg" alt="Porodica na farmi" />`
-
-### Mapa
-U `Contact.astro` komponenti, zamenite PlaceholderImage sa Google Maps embed kodom.
+Posle izmene pokrenite `npm run build` i `npm run check`.
 
 ## Pomoć i dokumentacija
 

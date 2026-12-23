@@ -1,0 +1,70 @@
+---
+import { PREGLED, kontakt, mapaUputstva, mapaUgradjena } from '../data/sajt';
+---
+
+<section id="gde-smo" class="bg-kajmak" aria-labelledby="gde-smo-naslov">
+  <div class="okvir grid gap-x-20 gap-y-14 py-20 lg:grid-cols-2 lg:py-28">
+    <div>
+      <h2 id="gde-smo-naslov" class="text-5xl lg:text-7xl">Где смо</h2>
+      <dl class="mt-9 border-t border-braon">
+        <div>
+          <dt>Телефон</dt>
+          <dd class="font-serif text-3xl font-semibold lining-nums">
+            {kontakt.telefon.tel ? <a href={`tel:${kontakt.telefon.tel}`}>{kontakt.telefon.prikaz}</a> : kontakt.telefon.prikaz}
+          </dd>
+          {PREGLED && !kontakt.telefon.potvrdjeno && <dd class="ceka">Чека потврду власника</dd>}
+        </div>
+        <div>
+          <dt>Адреса</dt>
+          <dd>{kontakt.adresa.ulica}, {kontakt.adresa.mesto}</dd>
+          <dd><a class="veza inline-block py-2" href={mapaUputstva} rel="noopener">Упутства за пут</a></dd>
+        </div>
+        <div>
+          <dt>Радно време</dt>
+          <dd>{kontakt.radnoVreme.prikaz}</dd>
+          {PREGLED && !kontakt.radnoVreme.potvrdjeno && <dd class="ceka">Чека потврду власника</dd>}
+        </div>
+      </dl>
+    </div>
+    <div id="mapa" class="lg:pt-6">
+      <button type="button" class="mapa" data-mapa={mapaUgradjena}>
+        <strong class="font-serif text-2xl font-semibold">Прикажите мапу</strong>
+        <span class="text-base">Учитава се са Google-а тек кад притиснете.</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  dl > div { padding-block: 1.15rem; border-bottom: 1px solid var(--color-braon); }
+  dt { font-weight: 600; font-size: 1rem; }
+  .ceka { font-size: 1rem; color: #8c2f16; }
+  .mapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    height: 100%;
+    min-height: 18rem;
+    padding: 1.5rem;
+    border: 1.5px solid var(--color-braon);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .mapa:hover { background: var(--color-mleko); }
+  :global(#mapa iframe) { display: block; width: 100%; height: 100%; min-height: 24rem; border: 0; }
+</style>
+
+<script>
+  document.querySelector<HTMLButtonElement>('[data-mapa]')?.addEventListener('click', (e) => {
+    const dugme = e.currentTarget as HTMLButtonElement;
+    const okvir = document.createElement('iframe');
+    okvir.src = dugme.dataset.mapa!;
+    okvir.title = 'Мапа: Мала млекара Јанић, Жича';
+    okvir.allowFullscreen = true;
+    dugme.replaceWith(okvir);
+    okvir.focus();
+  });
+</script>

@@ -2,13 +2,10 @@
 
 ## How to Make Text Changes
 
-1. Edit the `.astro` files in `src/components/` directly:
-   - `About.astro` - "O nama" section
-   - `Contact.astro` - Contact info and form
-   - `Footer.astro` - Footer content
-   - `Hero.astro` - Main hero section
-   - `Products.astro` - Products section
-   - `Gallery.astro` - Gallery section
+1. Edit the right file:
+   - `src/data/sajt.ts` - phone, address, hours, cow names, press links
+   - `src/data/proizvodi.ts` - products
+   - `src/components/` - text of each homepage section
 
 2. Commit and push your changes:
    ```bash
@@ -26,20 +23,3 @@
 - **Never edit files in `dist/`** - this folder is auto-generated during build
 - **Only edit files in `src/`** - these are the source files
 - Changes typically take 1-2 minutes to appear after pushing
-
-## File Structure
-
-```
-src/
-├── components/     # Edit these for content changes
-│   ├── About.astro
-│   ├── Contact.astro
-│   ├── Footer.astro
-│   ├── Gallery.astro
-│   ├── Hero.astro
-│   ├── Products.astro
-│   └── ...
-├── layouts/        # Page layout template
-├── pages/          # Page entry points
-└── styles/         # Global CSS styles
-```
